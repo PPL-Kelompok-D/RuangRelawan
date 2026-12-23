@@ -76,7 +76,7 @@ class ActivityExplorationController extends Controller
         return view('activities.index', compact('activities', 'categories', 'communities', 'filters', 'statistics', 'myOngoingActivities', 'user'));
     }
 
-        public function show(int $id): View
+    public function show(Request $request, int $id): View
     {
         $activity = Activity::query()
             ->with(['category', 'community'])
@@ -87,6 +87,12 @@ class ActivityExplorationController extends Controller
             ->whereIn('status_aktivitas', ['dipublikasikan', 'selesai'])
             ->findOrFail($id);
 
-        return view('activities.show', compact('activity'));
+        $user = $request->user();
+        $totalDonasi = $activity->donations()->where('status', 'diterima')->sum('amount');
+        $persenDonasi = $activity->target_donasi > 0
+            ? min(100, round(($totalDonasi / $activity->target_donasi) * 100))
+            : 0;
+
+        return view('activities.show', compact('activity', 'persenDonasi', 'totalDonasi', 'user'));
     }
 }

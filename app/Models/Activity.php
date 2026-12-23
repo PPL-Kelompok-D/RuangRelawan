@@ -57,4 +57,9 @@ class Activity extends Model
     {
         return $this->hasOne(ActivityVerification::class, 'activity_id');
     }
+
+    public function donations(): HasMany
+    {
+        return $this->hasMany(Donation::class);
+    }
 }
