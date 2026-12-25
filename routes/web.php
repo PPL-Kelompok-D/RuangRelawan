@@ -8,6 +8,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicCommunityController;
 use App\Http\Controllers\User\ActivityExplorationController;
 use App\Http\Controllers\User\ApplicationController as UserApplicationController;
+use App\Http\Controllers\User\DonationController as UserDonationController;
 use Illuminate\Support\Facades\Route;
 
 // ==========================================
@@ -30,15 +31,21 @@ Route::middleware('guest')->group(function () {
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // ==========================================
-// US-01, US-08, & US-09: Relawan / User (Thalita & Keisha)
+// US-01, US-08, US-09, & US-16: Relawan / User
 // ==========================================
 Route::middleware(['auth', 'role:user'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile/avatar', [ProfileController::class, 'destroyAvatar'])->name('profile.destroy-avatar');
     Route::delete('/profile/avatar-alt', [ProfileController::class, 'destroyAvatar'])->name('profile.avatar.destroy');
+
     Route::post('/activities/{id}/apply', [UserApplicationController::class, 'store'])->whereNumber('id')->name('activities.apply');
     Route::get('/my-activities', [UserApplicationController::class, 'myActivities'])->name('user.my-activities');
+
+    // Donasi Manual (US-16)
+    Route::get('/activities/{id}/donate', [UserDonationController::class, 'create'])->whereNumber('id')->name('activities.donations.create');
+    Route::post('/activities/{id}/donate', [UserDonationController::class, 'store'])->whereNumber('id')->name('activities.donate.store');
+    Route::get('/donations/{donation}/proof', [UserDonationController::class, 'proof'])->name('donations.proof');
 });
 
 // ==========================================
