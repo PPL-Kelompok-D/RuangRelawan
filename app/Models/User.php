@@ -33,6 +33,11 @@ class User extends Authenticatable
         return $this->hasMany(Application::class, 'applicant_id');
     }
 
+    public function donations(): HasMany
+    {
+        return $this->hasMany(Donation::class);
+    }
+
     /** Read the legacy Indonesian attribute from the canonical database column. */
     public function getPeranAttribute(): ?string
     {
