@@ -22,6 +22,13 @@
             </div>
         @endif
 
+        <form action="{{ route('community.activities.documentations.store', $activity) }}" method="POST" enctype="multipart/form-data" class="mt-6 grid gap-4 rounded-2xl border border-[#E2E8D8] bg-[#F4F6F0] p-5 md:grid-cols-[1fr_1fr_auto] md:items-end">
+            @csrf
+            <label class="block text-sm font-semibold text-slate-700">Foto dokumentasi (JPG, PNG, WebP; maksimal 5 MB)
+                <input type="file" name="file_dokumentasi" accept="image/jpeg,image/png,image/webp" required class="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
+            </label>
+        </form>
+
         <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             @forelse ($documentations as $documentation)
                 <article class="overflow-hidden rounded-2xl border border-[#E2E8D8]">
