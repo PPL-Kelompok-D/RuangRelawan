@@ -48,6 +48,11 @@
                         </label>
                         <button class="rounded-lg bg-[#2D6A4F] px-3 py-2 text-sm font-semibold text-white">Simpan perubahan</button>
                     </form>
+                    <form action="{{ route('community.documentations.destroy', $documentation) }}" method="POST" class="px-4 pb-4" onsubmit="return confirm('Hapus foto dokumentasi ini?')">
+                        @csrf
+                        @method('DELETE')
+                        <button class="rounded-lg border border-rose-200 px-3 py-2 text-sm font-semibold text-rose-700">Hapus foto</button>
+                    </form>
                 </article>
             @empty
                 <div class="rounded-2xl border border-dashed border-[#E2E8D8] p-8 text-center text-sm text-slate-500 sm:col-span-2 lg:col-span-3">Belum ada foto dokumentasi aktivitas.</div>

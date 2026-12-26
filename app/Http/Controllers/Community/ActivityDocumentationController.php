@@ -25,9 +25,12 @@ class ActivityDocumentationController extends Controller
     {
         $community = $this->communityFor($request);
         $activity = $community->activities()->findOrFail($activityId);
-        $data = $this->validatedUpload($request);
-        $path = $request->file('file_dokumentasi')->store('galleries', 'public');
+        $data = $request->validate([
+            'file_dokumentasi' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'keterangan' => ['nullable', 'string', 'max:1000'],
+        ]);
 
+        $path = $request->file('file_dokumentasi')->store('galleries', 'public');
         $activity->documentations()->create([
             'community_id' => $community->id,
             'file_dokumentasi' => $path,
@@ -60,7 +63,7 @@ class ActivityDocumentationController extends Controller
         }
 
         return redirect()->route('community.activities.documentations.index', $documentation->activity_id)
-            ->with('success', 'Keterangan dokumentasi aktivitas berhasil diperbarui.');
+            ->with('success', 'Dokumentasi aktivitas berhasil diperbarui.');
     }
 
     public function destroy(Request $request, int $id): RedirectResponse
@@ -79,13 +82,5 @@ class ActivityDocumentationController extends Controller
     private function communityFor(Request $request): Community
     {
         return $request->user()->community()->firstOrFail();
-    }
-
-    private function validatedUpload(Request $request): array
-    {
-        return $request->validate([
-            'file_dokumentasi' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
-            'keterangan' => ['nullable', 'string', 'max:1000'],
-        ]);
     }
 }

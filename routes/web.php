@@ -50,6 +50,7 @@ Route::middleware(['auth', 'role:community'])->group(function () {
     Route::post('/community/activities', [CommunityActivityController::class, 'store'])->name('community.activities.store');
     Route::get('/community/activities/{id}/edit', [CommunityActivityController::class, 'edit'])->whereNumber('id')->name('community.activities.edit');
     Route::put('/community/activities/{id}', [CommunityActivityController::class, 'update'])->whereNumber('id')->name('community.activities.update');
+
     Route::get('/community/activities/{activityId}/documentations', [ActivityDocumentationController::class, 'index'])
         ->whereNumber('activityId')
         ->name('community.activities.documentations.index');
