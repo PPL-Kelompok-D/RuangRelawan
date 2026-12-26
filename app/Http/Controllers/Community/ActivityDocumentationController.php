@@ -23,4 +23,12 @@ class ActivityDocumentationController extends Controller
     {
         return $request->user()->community()->firstOrFail();
     }
+
+    private function validatedUpload(Request $request): array
+    {
+        return $request->validate([
+            'file_dokumentasi' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'keterangan' => ['nullable', 'string', 'max:1000'],
+        ]);
+    }
 }
