@@ -37,6 +37,21 @@ class ActivityDocumentationController extends Controller
             ->with('success', 'Foto dokumentasi berhasil ditambahkan ke galeri.');
     }
 
+    public function update(Request $request, int $id): RedirectResponse
+    {
+        $community = $this->communityFor($request);
+        $documentation = $community->documentations()->findOrFail($id);
+        $data = $request->validate([
+            'keterangan' => ['nullable', 'string', 'max:1000'],
+        ]);
+
+        $documentation->keterangan = $data['keterangan'] ?? null;
+        $documentation->save();
+
+        return redirect()->route('community.activities.documentations.index', $documentation->activity_id)
+            ->with('success', 'Keterangan dokumentasi aktivitas berhasil diperbarui.');
+    }
+
     private function communityFor(Request $request): Community
     {
         return $request->user()->community()->firstOrFail();
