@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Activity extends Model
 {
@@ -26,19 +27,21 @@ class Activity extends Model
 
     public function community(): BelongsTo
     {
-        return $this->belongsTo(
-            Community::class,
-            'id_community',
-            'id_community'
-        );
+        return $this->belongsTo(Community::class);
     }
 
     public function category(): BelongsTo
     {
-        return $this->belongsTo(
-            Category::class,
-            'id_kategori',
-            'id_kategori'
-        );
+        return $this->belongsTo(Category::class, 'kategori_id');
+    }
+
+    public function applications(): HasMany
+    {
+        return $this->hasMany(Application::class);
+    }
+
+    public function documentations(): HasMany
+    {
+        return $this->hasMany(ActivityDocumentation::class);
     }
 }
