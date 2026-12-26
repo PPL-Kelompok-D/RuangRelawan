@@ -59,6 +59,9 @@ Route::middleware(['auth', 'role:community'])->group(function () {
     Route::put('/community/documentations/{id}', [ActivityDocumentationController::class, 'update'])
         ->whereNumber('id')
         ->name('community.documentations.update');
+    Route::delete('/community/documentations/{id}', [ActivityDocumentationController::class, 'destroy'])
+        ->whereNumber('id')
+        ->name('community.documentations.destroy');
 
     // Manajemen Pendaftar Relawan (Fatasya - US-10 & US-11)
     Route::get('/community/activities/{id}/applicants', [CommunityApplicationController::class, 'index'])->whereNumber('id')->name('community.activities.applicants.index');
