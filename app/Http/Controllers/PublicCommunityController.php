@@ -11,14 +11,28 @@ class PublicCommunityController extends Controller
     public function show(Request $request, int $id): View
     {
         $community = Community::query()->findOrFail($id);
+
         $community->load([
-            'documentations' => fn ($query) => $query->latest(),
-            'activities' => fn ($query) => $query->with(['category', 'completion', 'documentations'])->latest(),
+            'activities' => fn ($query) => $query
+                ->with('category')
+                ->latest(),
         ]);
-        $activeActivities = $community->activities->where('status_aktivitas', 'dipublikasikan')->values();
-        $completedActivities = $community->activities->where('status_aktivitas', 'selesai')->values();
+
+        $activeActivities = $community->activities
+            ->where('status_aktivitas', 'dipublikasikan')
+            ->values();
+
+        $completedActivities = $community->activities
+            ->where('status_aktivitas', 'selesai')
+            ->values();
+
         $user = $request->user();
 
-        return view('communities.show', compact('community', 'activeActivities', 'completedActivities', 'user'));
+        return view('communities.show', compact(
+            'community',
+            'activeActivities',
+            'completedActivities',
+            'user'
+        ));
     }
 }

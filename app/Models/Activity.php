@@ -4,19 +4,17 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Activity extends Model
 {
-    protected $table = 'aktivitas';
+    protected $table = 'activities';
 
-    protected $primaryKey = 'id_aktivitas';
+    protected $primaryKey = 'id';
 
-    public $incrementing = false;
+    public $incrementing = true;
 
-    protected $keyType = 'string';
-
-    const CREATED_AT = 'dibuat_pada';
-    const UPDATED_AT = 'diperbarui_pada';
+    protected $keyType = 'int';
 
     protected $casts = [
         'tanggal_mulai' => 'datetime',
@@ -27,19 +25,16 @@ class Activity extends Model
 
     public function community(): BelongsTo
     {
-        return $this->belongsTo(
-            Community::class,
-            'id_community',
-            'id_community'
-        );
+        return $this->belongsTo(Community::class, 'community_id');
     }
 
     public function category(): BelongsTo
     {
-        return $this->belongsTo(
-            Category::class,
-            'id_kategori',
-            'id_kategori'
-        );
+        return $this->belongsTo(Category::class, 'kategori_id');
+    }
+
+    public function applications(): HasMany
+    {
+        return $this->hasMany(Application::class, 'activity_id', 'id');
     }
 }
