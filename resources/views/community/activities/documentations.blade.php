@@ -27,6 +27,10 @@
             <label class="block text-sm font-semibold text-slate-700">Foto dokumentasi (JPG, PNG, WebP; maksimal 5 MB)
                 <input type="file" name="file_dokumentasi" accept="image/jpeg,image/png,image/webp" required class="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
             </label>
+            <label class="block text-sm font-semibold text-slate-700">Keterangan (opsional)
+                <input type="text" name="keterangan" maxlength="1000" value="{{ old('keterangan') }}" class="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm">
+            </label>
+            <button class="rounded-xl bg-[#2D6A4F] px-4 py-3 text-sm font-semibold text-white">Unggah foto</button>
         </form>
 
         <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
