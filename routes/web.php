@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\ActivityVerificationController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Community\ActivityController as CommunityActivityController;
+use App\Http\Controllers\Community\ActivityDocumentationController;
 use App\Http\Controllers\Community\CommunityApplicantController as CommunityApplicationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\User\ActivityExplorationController;
@@ -49,6 +50,9 @@ Route::middleware(['auth', 'role:community'])->group(function () {
     Route::post('/community/activities', [CommunityActivityController::class, 'store'])->name('community.activities.store');
     Route::get('/community/activities/{id}/edit', [CommunityActivityController::class, 'edit'])->whereNumber('id')->name('community.activities.edit');
     Route::put('/community/activities/{id}', [CommunityActivityController::class, 'update'])->whereNumber('id')->name('community.activities.update');
+    Route::get('/community/activities/{activityId}/documentations', [ActivityDocumentationController::class, 'index'])
+        ->whereNumber('activityId')
+        ->name('community.activities.documentations.index');
 
     // Manajemen Pendaftar Relawan (Fatasya - US-10 & US-11)
     Route::get('/community/activities/{id}/applicants', [CommunityApplicationController::class, 'index'])->whereNumber('id')->name('community.activities.applicants.index');
