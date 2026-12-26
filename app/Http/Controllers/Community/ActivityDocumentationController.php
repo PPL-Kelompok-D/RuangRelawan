@@ -63,6 +63,19 @@ class ActivityDocumentationController extends Controller
             ->with('success', 'Keterangan dokumentasi aktivitas berhasil diperbarui.');
     }
 
+    public function destroy(Request $request, int $id): RedirectResponse
+    {
+        $community = $this->communityFor($request);
+        $documentation = $community->documentations()->findOrFail($id);
+        $activityId = $documentation->activity_id;
+
+        Storage::disk('public')->delete($documentation->file_dokumentasi);
+        $documentation->delete();
+
+        return redirect()->route('community.activities.documentations.index', $activityId)
+            ->with('success', 'Foto dokumentasi dihapus dari galeri.');
+    }
+
     private function communityFor(Request $request): Community
     {
         return $request->user()->community()->firstOrFail();
