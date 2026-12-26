@@ -10,6 +10,10 @@ return new class extends Migration
     {
         Schema::create('dokumentasi_aktivitas', function (Blueprint $table): void {
             $table->id();
+            $table->foreignId('community_id')->constrained('communities')->cascadeOnDelete();
+            $table->foreignId('activity_id')->constrained('activities')->cascadeOnDelete();
+            $table->string('file_dokumentasi');
+            $table->text('keterangan')->nullable();
             $table->timestamps();
         });
     }
