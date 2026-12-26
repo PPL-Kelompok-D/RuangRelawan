@@ -43,6 +43,10 @@
                         <label class="block text-sm font-semibold text-slate-700">Keterangan
                             <input type="text" name="keterangan" maxlength="1000" value="{{ $documentation->keterangan }}" class="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm">
                         </label>
+                        <label class="block text-sm font-semibold text-slate-700">Ganti foto (opsional)
+                            <input type="file" name="file_dokumentasi" accept="image/jpeg,image/png,image/webp" class="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
+                        </label>
+                        <button class="rounded-lg bg-[#2D6A4F] px-3 py-2 text-sm font-semibold text-white">Simpan perubahan</button>
                     </form>
                 </article>
             @empty
