@@ -37,7 +37,13 @@
             @forelse ($documentations as $documentation)
                 <article class="overflow-hidden rounded-2xl border border-[#E2E8D8]">
                     <img src="{{ asset('storage/'.$documentation->file_dokumentasi) }}" alt="{{ $documentation->keterangan ?: 'Dokumentasi aktivitas' }}" class="h-56 w-full object-cover">
-                    <p class="p-4 text-sm text-slate-600">{{ $documentation->keterangan ?: 'Dokumentasi aktivitas' }}</p>
+                    <form action="{{ route('community.documentations.update', $documentation) }}" method="POST" enctype="multipart/form-data" class="space-y-3 p-4">
+                        @csrf
+                        @method('PUT')
+                        <label class="block text-sm font-semibold text-slate-700">Keterangan
+                            <input type="text" name="keterangan" maxlength="1000" value="{{ $documentation->keterangan }}" class="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm">
+                        </label>
+                    </form>
                 </article>
             @empty
                 <div class="rounded-2xl border border-dashed border-[#E2E8D8] p-8 text-center text-sm text-slate-500 sm:col-span-2 lg:col-span-3">Belum ada foto dokumentasi aktivitas.</div>
