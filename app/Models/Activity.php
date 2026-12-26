@@ -7,16 +7,15 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Activity extends Model
 {
-    protected $table = 'aktivitas';
+    protected $table = 'activities';
 
-    protected $primaryKey = 'id_aktivitas';
-
-    public $incrementing = false;
-
-    protected $keyType = 'string';
-
-    const CREATED_AT = 'dibuat_pada';
-    const UPDATED_AT = 'diperbarui_pada';
+    protected $fillable = [
+        'community_id', 'kategori_id', 'judul', 'gambar_aktivitas', 'deskripsi', 'lokasi',
+        'tanggal_mulai', 'tanggal_selesai', 'batas_pendaftaran', 'kuota_relawan',
+        'target_dampak', 'tautan_whatsapp', 'donasi_aktif', 'target_donasi', 'tujuan_donasi',
+        'nama_bank', 'nomor_rekening', 'nama_pemilik_rekening', 'status_aktivitas',
+        'title', 'description', 'location', 'starts_at',
+    ];
 
     protected $casts = [
         'tanggal_mulai' => 'datetime',
