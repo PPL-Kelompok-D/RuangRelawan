@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\ActivityVerificationController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Community\ActivityController as CommunityActivityController;
+use App\Http\Controllers\Community\ActivityDocumentationController;
 use App\Http\Controllers\Community\CommunityApplicantController as CommunityApplicationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicCommunityController;
@@ -103,6 +104,19 @@ Route::middleware(['auth', 'role:community'])->group(function () {
     Route::put('/community/activities/{id}', [CommunityActivityController::class, 'update'])
         ->whereNumber('id')
         ->name('community.activities.update');
+
+    Route::get('/community/activities/{activityId}/documentations', [ActivityDocumentationController::class, 'index'])
+        ->whereNumber('activityId')
+        ->name('community.activities.documentations.index');
+    Route::post('/community/activities/{activityId}/documentations', [ActivityDocumentationController::class, 'store'])
+        ->whereNumber('activityId')
+        ->name('community.activities.documentations.store');
+    Route::put('/community/documentations/{id}', [ActivityDocumentationController::class, 'update'])
+        ->whereNumber('id')
+        ->name('community.documentations.update');
+    Route::delete('/community/documentations/{id}', [ActivityDocumentationController::class, 'destroy'])
+        ->whereNumber('id')
+        ->name('community.documentations.destroy');
 
     // Manajemen Pendaftar Relawan (Fatasya - US-10 & US-11)
     Route::get('/community/activities/{id}/applicants', [CommunityApplicationController::class, 'index'])->whereNumber('id')->name('community.activities.applicants.index');
