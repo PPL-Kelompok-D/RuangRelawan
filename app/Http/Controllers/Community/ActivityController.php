@@ -8,6 +8,7 @@ use App\Models\Category;
 use App\Models\Community;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
@@ -17,9 +18,20 @@ class ActivityController extends Controller
     public function myActivities(Request $request): View
     {
         $community = $this->communityFor($request);
+        $with = ['category'];
+        if (Schema::hasTable('verifikasi_aktivitas')) {
+            $with[] = 'activityVerification';
+        }
+        $withCount = ['applications', 'donations'];
+        if (method_exists(Activity::class, 'completion')) {
+            $with[] = 'completion';
+        }
+        if (method_exists(Activity::class, 'documentations')) {
+            $withCount[] = 'documentations';
+        }
         $activities = $community->activities()
-            ->with(['category', 'activityVerification', 'completion'])
-            ->withCount(['applications', 'donations', 'documentations'])
+            ->with($with)
+            ->withCount($withCount)
             ->latest()
             ->paginate(10);
         $user = $request->user();

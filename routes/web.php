@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\ActivityVerificationController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Community\ActivityController as CommunityActivityController;
 use App\Http\Controllers\Community\CommunityApplicantController as CommunityApplicationController;
+use App\Http\Controllers\Community\DonationController as CommunityDonationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicCommunityController;
 use App\Http\Controllers\User\ActivityExplorationController;
@@ -56,6 +57,10 @@ Route::middleware(['auth', 'role:community'])->group(function () {
     Route::get('/community/activities/{id}/applicants', [CommunityApplicationController::class, 'index'])->whereNumber('id')->name('community.activities.applicants.index');
     Route::post('/community/applications/{id}/accept', [CommunityApplicationController::class, 'accept'])->whereNumber('id')->name('community.applications.accept');
     Route::post('/community/applications/{id}/reject', [CommunityApplicationController::class, 'reject'])->whereNumber('id')->name('community.applications.reject');
+
+    // Transaksi Donasi Masuk (Thalita - US-18)
+    Route::get('/community/activities/{activityId}/donations', [CommunityDonationController::class, 'index'])->whereNumber('activityId')->name('community.donations.index');
+    Route::get('/community/donations/{donationId}/proof', [CommunityDonationController::class, 'proof'])->whereNumber('donationId')->name('community.donations.proof');
 });
 
 Route::get('/community/applicants', fn () => redirect()->route('community.my-activities'))
