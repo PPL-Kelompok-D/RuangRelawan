@@ -50,6 +50,30 @@
                 <dd>{{ $activity->accepted_applications_count }} / {{ $activity->kuota_relawan ?? 'Belum ditentukan' }}</dd>
             </div>
         </dl>
+
+        @if($activity->donasi_aktif && $activity->status_aktivitas !== 'selesai')
+            <section class="mt-6 border-t border-slate-100 pt-5">
+                <div class="flex items-end justify-between gap-3">
+                    <div>
+                        <p class="text-xs text-slate-500">Donasi terkumpul</p>
+                        <p class="mt-1 text-xl font-bold text-slate-900">Rp {{ number_format($totalDonasi, 0, ',', '.') }}</p>
+                    </div>
+                    <p class="text-right text-xs text-slate-500">
+                        Target<br>
+                        <strong class="text-slate-900">Rp {{ number_format($activity->target_donasi ?? 0, 0, ',', '.') }}</strong>
+                    </p>
+                </div>
+                <div class="mt-3 h-2.5 overflow-hidden rounded-full bg-[#E2E8D8]" role="progressbar" aria-label="Progress donasi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ $persenDonasi }}">
+                    <div class="h-full rounded-full bg-[#2D6A4F]" style="width: {{ $persenDonasi }}%"></div>
+                </div>
+                <p class="mt-1 text-right text-xs font-semibold text-[#2D6A4F]">{{ $persenDonasi }}%</p>
+                <p class="mt-3 whitespace-pre-line text-sm text-slate-600">{{ $activity->tujuan_donasi }}</p>
+                <div class="mt-3 rounded-xl bg-[#F4F6F0] p-3 text-sm">
+                    <p class="font-semibold text-slate-900">{{ $activity->nama_bank }} · {{ $activity->nomor_rekening }}</p>
+                    <p class="text-slate-600">a.n. {{ $activity->nama_pemilik_rekening }}</p>
+                </div>
+            </section>
+        @endif
     </article>
 </main>
 @endsection

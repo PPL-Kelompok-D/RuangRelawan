@@ -18,20 +18,31 @@ class Activity extends Model
     const CREATED_AT = 'dibuat_pada';
     const UPDATED_AT = 'diperbarui_pada';
 
-    protected $casts = [
-        'tanggal_mulai' => 'datetime',
-        'tanggal_selesai' => 'datetime',
-        'batas_pendaftaran' => 'datetime',
-        'donasi_aktif' => 'boolean',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'starts_at' => 'datetime',
+            'tanggal_mulai' => 'datetime',
+            'tanggal_selesai' => 'datetime',
+            'batas_pendaftaran' => 'datetime',
+            'donasi_aktif' => 'boolean',
+            'kuota_relawan' => 'integer',
+            'target_donasi' => 'integer',
+        ];
+    }
+
+    protected static function booted(): void
+    {
+        static::creating(function (Activity $activity): void {
+            if (empty($activity->title) && ! empty($activity->judul)) {
+                $activity->title = $activity->judul;
+            }
+        });
+    }
 
     public function community(): BelongsTo
     {
-        return $this->belongsTo(
-            Community::class,
-            'id_community',
-            'id_community'
-        );
+        return $this->belongsTo(Community::class, 'community_id');
     }
 
     public function category(): BelongsTo

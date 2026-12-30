@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Community extends Model
 {
@@ -11,10 +12,11 @@ class Community extends Model
         'user_id',
         'nama_community',
         'deskripsi',
+        'logo',
         'alamat',
         'kota',
         'kontak',
-        'logo',
+        'status_verifikasi',
     ];
 
     public function user(): BelongsTo
