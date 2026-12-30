@@ -1,0 +1,26 @@
+* [33mf2e479c[m[33m ([m[1;31morigin/sprint-2/us-20-keisha[m[33m)[m feat: update community dashboard and add community seeder
+[31m|[m * [33m7072aa2[m[33m ([m[1;31morigin/SCRUM-29-us-14-mengelola-dokumentasi-aktivitas[m[33m)[m fitur(US-14): tambahkan konfirmasi hapus di galeri
+[31m|[m * [33m2dd872c[m fitur(US-14): hapus foto dokumentasi milik komunitas
+[31m|[m * [33m1b3efca[m fitur(US-14): tambahkan rute hapus dokumentasi
+[31m|[m * [33md3051a5[m fitur(US-14): tambahkan kontrol ganti foto
+[31m|[m * [33m3c7c162[m fitur(US-14): tambahkan editor keterangan dokumentasi
+[31m|[m * [33mc2b9a68[m fitur(US-14): ganti foto dokumentasi dengan aman
+[31m|[m * [33m3006e34[m fitur(US-14): validasi dan simpan perubahan keterangan
+[31m|[m * [33m47fc599[m fitur(US-14): tambahkan rute ubah dokumentasi
+[31m|[m * [33m9a1949f[m fitur(US-14): tambahkan keterangan dan tombol unggah
+[31m|[m * [33mf6c9a34[m fitur(US-14): tambahkan pemilih foto ke galeri
+[31m|[m * [33m84a0327[m fitur(US-14): simpan foto aktivitas yang diunggah
+[31m|[m * [33mc4a729f[m fitur(US-14): validasi format dan ukuran unggahan
+[31m|[m * [33m627f05f[m fitur(US-14): tambahkan rute unggah foto
+[31m|[m * [33ma1afd39[m fitur(US-14): tampilkan dokumentasi dan kondisi galeri kosong
+[31m|[m * [33md0aa94a[m fitur(US-14): buat halaman galeri dan pesan status
+[31m|[m * [33m732b475[m fitur(US-14): muat galeri milik komunitas yang login
+[31m|[m * [33m381ad3e[m fitur(US-14): tambahkan rute galeri aktivitas
+[31m|[m * [33m44eaac8[m fitur(US-14): hubungkan foto dengan aktivitas milik komunitas
+[31m|[m * [33mf938f6f[m perbaikan(US-14): sesuaikan model aktivitas dengan skema aplikasi
+[31m|[m * [33m0b89d7d[m fitur(US-14): tambahkan model dokumentasi aktivitas
+[31m|[m * [33m465d855[m fitur(US-14): tambah kolom pemilik dan detail dokumentasi
+[31m|[m * [33mb3126a9[m fitur(US-14): buat tabel dokumentasi aktivitas
+[31m|[m[31m/[m  
+[31m|[m * [33mccc2cb2[m[33m ([m[1;31morigin/SCRUM-32-us-17-melihat-riwayat-donasi-dan-status-transaksi[m[33m)[m SCRUM-32: Implement donation history and transaction status
+[31m|[m * [33m17dd0c3[m SCRUM-31 feat: implementasi donasi manual dan bukti transfer
