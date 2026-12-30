@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Community\ActivityController as CommunityActivityController;
 use App\Http\Controllers\Community\CommunityApplicantController as CommunityApplicationController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PublicCommunityController;
 use App\Http\Controllers\User\ActivityExplorationController;
 use App\Http\Controllers\User\ApplicationController as UserApplicationController;
 use Illuminate\Support\Facades\Route;
@@ -15,6 +16,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [ActivityExplorationController::class, 'index'])->name('home');
 Route::get('/activities', [ActivityExplorationController::class, 'index'])->name('activities.index');
 Route::get('/activities/{id}', [ActivityExplorationController::class, 'show'])->whereNumber('id')->name('activities.show');
+Route::get('/communities/{id}', [PublicCommunityController::class, 'show'])->whereNumber('id')->name('communities.show');
 
 // ==========================================
 // Autentikasi (Login & Register)
